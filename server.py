@@ -31,7 +31,16 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 api = APIRouter(prefix="/api")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:8081",
+        "http://127.0.0.1:8081",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # ---------------------------------------------------------------- models
 PyObjectId = Annotated[str, BeforeValidator(str)]
 
@@ -863,7 +872,6 @@ async def on_startup():
 
 
 app.include_router(api)
-app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
 @app.on_event("shutdown")
